@@ -10,10 +10,13 @@ import { AUTH_COOKIE_NAME } from '../middleware/authMiddleware.js';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getCookieOptions() {
+  const isProduction = process.env.NODE_ENV === 'production';
+
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: isProduction,
+    // Di produksi lintas-domain (misal Vercel -> Railway/Render), browser wajib SameSite='none' + Secure
+    sameSite: process.env.COOKIE_SAMESITE || (isProduction ? 'none' : 'lax'),
     maxAge: SEVEN_DAYS_MS,
   };
 }

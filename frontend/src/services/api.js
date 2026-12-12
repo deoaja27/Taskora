@@ -1,9 +1,31 @@
 import axios from 'axios';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+function resolveApiConfig() {
+  const rawEnvUrl = (
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_API_BASE_URL ||
+    'http://localhost:5000'
+  )
+    .trim()
+    .replace(/\/+$/, '');
 
-export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+  if (rawEnvUrl.endsWith('/api')) {
+    return {
+      apiBaseUrl: rawEnvUrl,
+      backendOrigin: rawEnvUrl.slice(0, -4),
+    };
+  }
+
+  return {
+    apiBaseUrl: `${rawEnvUrl}/api`,
+    backendOrigin: rawEnvUrl,
+  };
+}
+
+const { apiBaseUrl: API_BASE_URL, backendOrigin: BACKEND_ORIGIN } =
+  resolveApiConfig();
+
+export { BACKEND_ORIGIN };
 
 /**
  * Mengubah path aset relatif dari backend (misal /uploads/avatars/...)
@@ -24,8 +46,6 @@ export function resolveAssetUrl(assetPath) {
 
 // Instance Axios terpusat agar seluruh request ke backend menggunakan baseURL
 // dan otomatis mengirim HttpOnly cookie (withCredentials: true).
-// Content-Type tidak dipaksa statis agar Axios otomatis memilih application/json
-// untuk objek biasa dan multipart/form-data (lengkap dengan boundary) untuk FormData.
 const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,

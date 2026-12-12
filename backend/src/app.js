@@ -12,10 +12,41 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
-// Middleware global untuk parsing JSON, cookie, dan izin akses CORS dari frontend
+// Penting untuk platform hosting (Render, Railway, dll.) yang berada di balik reverse proxy HTTPS
+app.set('trust proxy', 1);
+
+function getAllowedOrigins() {
+  const raw =
+    process.env.FRONTEND_URL ||
+    process.env.CLIENT_URL ||
+    'http://localhost:5173';
+
+  return raw
+    .split(',')
+    .map((url) => url.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
+// Middleware global untuk parsing JSON, cookie, dan izin akses CORS dinamis dari frontend
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin(origin, callback) {
+      // Izinkan request non-browser seperti curl / health check yang tidak mengirim header Origin
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+      const allowedOrigins = getAllowedOrigins();
+
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
+      return callback(
+        new Error(`Origin ${origin} is not allowed by CORS policy`)
+      );
+    },
     credentials: true,
   })
 );

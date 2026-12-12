@@ -3,15 +3,38 @@ import pg from 'pg';
 
 const { Pool } = pg;
 
+function buildPoolConfig() {
+  const connectionString = process.env.DATABASE_URL?.trim();
+
+  if (connectionString) {
+    const isLocalDb =
+      connectionString.includes('localhost') ||
+      connectionString.includes('127.0.0.1');
+    const disableSsl = process.env.DB_SSL === 'false';
+
+    return {
+      connectionString,
+      ssl:
+        disableSsl || (isLocalDb && process.env.DB_SSL !== 'true')
+          ? false
+          : { rejectUnauthorized: false },
+    };
+  }
+
+  return {
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 5432,
+    database: process.env.DB_NAME || 'taskora',
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD,
+    ssl:
+      process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  };
+}
+
 // Pool mengelola sekumpulan koneksi PostgreSQL yang siap pakai ulang,
-// sehingga server tidak perlu membuka-tutup koneksi baru di setiap HTTP request.
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || 'taskora',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD,
-});
+// mendukung DATABASE_URL + SSL untuk cloud hosting maupun konfigurasi lokal.
+const pool = new Pool(buildPoolConfig());
 
 // Mencatat error tak terduga pada koneksi idle agar server tidak crash diam-diam.
 pool.on('error', (err) => {
