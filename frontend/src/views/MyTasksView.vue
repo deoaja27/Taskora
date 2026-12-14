@@ -17,6 +17,7 @@ import {
   updatePersonalTask,
   updatePersonalTaskStatus,
 } from '@/services/personalTaskService';
+import { celebrateTaskCompletion } from '@/services/celebrationStore';
 
 const route = useRoute();
 const router = useRouter();
@@ -240,9 +241,29 @@ async function handleFormSubmit(payload) {
 }
 
 async function handleStatusChange({ taskId, status }) {
+  const existingTask =
+    tasks.value.find((t) => t.id === taskId) ||
+    calendarTasks.value.find((t) => t.id === taskId);
+  const previousStatus = existingTask?.status || 'todo';
+
   try {
     await updatePersonalTaskStatus(taskId, status);
     await fetchTasks({ refreshCalendar: true });
+
+    if (status === 'completed' && previousStatus !== 'completed') {
+      const isGrand =
+        progress.value.total > 0 &&
+        progress.value.completed === progress.value.total;
+
+      celebrateTaskCompletion({
+        title: existingTask?.title || '',
+        isGrand,
+        onUndo: async () => {
+          await updatePersonalTaskStatus(taskId, previousStatus);
+          await fetchTasks({ refreshCalendar: true });
+        },
+      });
+    }
   } catch (error) {
     loadError.value =
       error.response?.data?.message || 'Gagal memperbarui status tugas.';

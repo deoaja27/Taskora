@@ -432,11 +432,22 @@ function goRegister() {
                 <span>Sprint UI Design</span>
               </div>
               <div class="phone-chip phone-chip--amber">
-                <span>presentasi Basis Data</span>
+                <span>Presentasi Basis Data</span>
               </div>
               <div class="phone-chip phone-chip--green">
                 <AppIcon name="teams" :size="10" />
                 <span>Review Kode RBAC</span>
+              </div>
+            </div>
+
+            <div class="phone-mini-upcoming">
+              <span class="phone-section-label">Upcoming</span>
+              <div class="phone-upcoming-row">
+                <span class="phone-upcoming-dot"></span>
+                <div class="phone-upcoming-copy">
+                  <strong>Finalize Proposal</strong>
+                  <span>18 Des · High</span>
+                </div>
               </div>
             </div>
 
@@ -449,6 +460,8 @@ function goRegister() {
                 <div class="phone-prog-fill"></div>
               </div>
             </div>
+
+            <div class="phone-home-bar"></div>
           </div>
         </div>
       </div>
@@ -1428,8 +1441,8 @@ function goRegister() {
 /* Mockup Perangkat dengan UI Asli Taskora */
 .hero-showcase {
   position: relative;
-  padding-bottom: 34px;
-  padding-right: 18px;
+  padding-bottom: 56px;
+  padding-right: 48px;
 }
 
 .device-web {
@@ -1703,49 +1716,54 @@ function goRegister() {
   color: #159e30;
 }
 
-/* Bingkai HP Responsif */
+/* Bingkai HP Responsif (proporsi smartphone memanjang) */
 .device-phone {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 192px;
+  width: 162px;
+  min-height: 318px;
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-white);
-  border: 3px solid #1b3137;
-  border-radius: 24px;
-  padding: 10px 11px 13px;
-  box-shadow: 0 20px 42px rgba(15, 36, 41, 0.22);
+  border: 4px solid #162b30;
+  border-radius: 28px;
+  padding: 9px 10px 8px;
+  box-shadow:
+    0 24px 48px rgba(15, 36, 41, 0.24),
+    0 4px 12px rgba(30, 134, 146, 0.12);
 }
 
 .phone-notch {
-  width: 52px;
-  height: 5px;
+  width: 46px;
+  height: 11px;
   border-radius: 999px;
-  background-color: #1b3137;
-  margin: 0 auto 8px;
+  background-color: #162b30;
+  margin: 0 auto 10px;
 }
 
 .phone-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .phone-card {
   background-color: #f4f8f9;
   border-radius: 12px;
-  padding: 8px;
+  padding: 9px 8px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 8px;
+  gap: 6px;
+  margin-bottom: 9px;
 }
 
 .phone-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 9.5px;
+  font-size: 9px;
   margin-bottom: 2px;
 }
 
@@ -1755,12 +1773,12 @@ function goRegister() {
 }
 
 .phone-arrows span {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background-color: var(--color-primary);
   color: var(--color-white);
-  font-size: 10px;
+  font-size: 9.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1768,13 +1786,15 @@ function goRegister() {
 
 .phone-chip {
   border-radius: 6px;
-  padding: 4px 6px;
+  padding: 5px 6px;
   color: var(--color-white);
-  font-size: 8.5px;
+  font-size: 8px;
   font-weight: 500;
   display: flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .phone-chip--red {
@@ -1789,17 +1809,73 @@ function goRegister() {
   background-color: #198f28;
 }
 
+.phone-mini-upcoming {
+  background-color: #f4f8f9;
+  border-radius: 11px;
+  padding: 8px;
+  margin-bottom: 9px;
+}
+
+.phone-section-label {
+  display: block;
+  font-size: 7.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: 5px;
+}
+
+.phone-upcoming-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  padding: 6px 7px;
+}
+
+.phone-upcoming-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.6px solid var(--color-primary);
+  flex-shrink: 0;
+}
+
+.phone-upcoming-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.phone-upcoming-copy strong {
+  font-size: 8.2px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phone-upcoming-copy span {
+  font-size: 7.3px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
 .phone-progress-box {
   background-color: #eaf1f3;
   border-radius: 10px;
-  padding: 7px 9px;
+  padding: 8px 9px;
+  margin-top: auto;
 }
 
 .phone-prog-row {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
-  margin-bottom: 4px;
+  font-size: 8.5px;
+  margin-bottom: 5px;
 }
 
 .phone-prog-row strong {
@@ -1818,6 +1894,14 @@ function goRegister() {
   height: 100%;
   background-color: var(--color-primary);
   border-radius: 999px;
+}
+
+.phone-home-bar {
+  width: 52px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: #cbd5d9;
+  margin: 10px auto 2px;
 }
 
 /* 3. SEKSI PRATINJAU DUA RUANG KERJA */

@@ -1,4 +1,5 @@
 <script setup>
+import { onBeforeUnmount, ref, watch } from 'vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 
 const props = defineProps({
@@ -20,6 +21,29 @@ const emit = defineEmits([
   'change-status',
 ]);
 
+const isCelebrating = ref(false);
+let celebrateTimer = null;
+
+watch(
+  () => props.task.status,
+  (newStatus, oldStatus) => {
+    if (newStatus === 'completed' && oldStatus && oldStatus !== 'completed') {
+      isCelebrating.value = false;
+      clearTimeout(celebrateTimer);
+      requestAnimationFrame(() => {
+        isCelebrating.value = true;
+        celebrateTimer = setTimeout(() => {
+          isCelebrating.value = false;
+        }, 950);
+      });
+    }
+  }
+);
+
+onBeforeUnmount(() => {
+  clearTimeout(celebrateTimer);
+});
+
 const priorityLabels = {
   high: 'High',
   medium: 'Medium',
@@ -35,6 +59,14 @@ function formatDeadline(dateString) {
   });
 }
 
+function handleQuickToggleComplete() {
+  const nextStatus = props.task.status === 'completed' ? 'todo' : 'completed';
+  emit('change-status', {
+    taskId: props.task.id,
+    status: nextStatus,
+  });
+}
+
 function handleStatusChange(event) {
   emit('change-status', {
     taskId: props.task.id,
@@ -46,11 +78,37 @@ function handleStatusChange(event) {
 <template>
   <article
     class="task-card"
-    :class="{ 'task-card--completed': task.status === 'completed' }"
+    :class="{
+      'task-card--completed': task.status === 'completed',
+      'task-card--celebrating': isCelebrating,
+    }"
     @click="emit('open-detail', task)"
   >
     <div class="task-main">
       <div class="task-title-row">
+        <button
+          type="button"
+          class="quick-check-btn"
+          :class="{ 'is-checked': task.status === 'completed' }"
+          :aria-label="
+            task.status === 'completed'
+              ? 'Kembalikan tugas ke To do'
+              : 'Tandai tugas selesai'
+          "
+          :title="
+            task.status === 'completed'
+              ? 'Kembalikan ke To do'
+              : 'Tandai selesai'
+          "
+          @click.stop="handleQuickToggleComplete"
+        >
+          <AppIcon
+            v-if="task.status === 'completed'"
+            name="check"
+            :size="12"
+          />
+        </button>
+
         <h3 class="task-title">{{ task.title }}</h3>
         <span v-if="task.is_overdue" class="overdue-badge">Overdue</span>
       </div>
@@ -146,8 +204,83 @@ function handleStatusChange(event) {
   box-shadow: 0 8px 24px rgba(30, 134, 146, 0.1);
 }
 
+.task-card--completed {
+  background-color: #f8fcf9;
+  border-color: rgba(22, 163, 74, 0.24);
+}
+
 .task-card--completed .task-title {
   color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(22, 163, 74, 0.55);
+  text-decoration-thickness: 1.5px;
+}
+
+.task-card--celebrating {
+  animation: card-complete-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes card-complete-pop {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(30, 134, 146, 0.05);
+  }
+  30% {
+    transform: scale(1.018);
+    box-shadow:
+      0 10px 28px rgba(22, 163, 74, 0.22),
+      0 0 0 3px rgba(22, 163, 74, 0.22);
+    border-color: #16a34a;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(30, 134, 146, 0.05);
+  }
+}
+
+.quick-check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.8px solid #b6c8cf;
+  background-color: var(--color-white);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.quick-check-btn:hover {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+  transform: scale(1.08);
+}
+
+.quick-check-btn.is-checked {
+  border-color: #16a34a;
+  background-color: #16a34a;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+  animation: check-badge-bounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes check-badge-bounce {
+  0% {
+    transform: scale(0.65);
+  }
+  65% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .task-main {

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 import UserAvatar from '@/components/common/UserAvatar.vue';
 import PersonalProgressCard from '@/components/personal/PersonalProgressCard.vue';
@@ -154,6 +154,38 @@ function selectSort(key) {
 
 function handleOpenDetail(task) {
   emit('open-detail', task);
+}
+
+const celebratingTaskIds = ref(new Set());
+const previousStatuses = new Map();
+
+watch(
+  () => props.tasks.map((t) => ({ id: t.id, status: t.status })),
+  (nextList) => {
+    for (const item of nextList) {
+      const prev = previousStatuses.get(item.id);
+      if (item.status === 'completed' && prev && prev !== 'completed') {
+        const nextSet = new Set(celebratingTaskIds.value);
+        nextSet.add(item.id);
+        celebratingTaskIds.value = nextSet;
+        setTimeout(() => {
+          const cleanupSet = new Set(celebratingTaskIds.value);
+          cleanupSet.delete(item.id);
+          celebratingTaskIds.value = cleanupSet;
+        }, 950);
+      }
+      previousStatuses.set(item.id, item.status);
+    }
+  },
+  { immediate: true }
+);
+
+function handleQuickToggleComplete(task) {
+  const nextStatus = task.status === 'completed' ? 'todo' : 'completed';
+  emit('change-status', {
+    taskId: task.id,
+    status: nextStatus,
+  });
 }
 
 function handleStatusSelect(taskId, event) {
@@ -314,10 +346,37 @@ onBeforeUnmount(() => {
           v-for="task in filteredYourTasks"
           :key="task.id"
           class="your-task-card"
+          :class="{
+            'your-task-card--completed': task.status === 'completed',
+            'your-task-card--celebrating': celebratingTaskIds.has(task.id),
+          }"
           @click="handleOpenDetail(task)"
         >
           <div class="your-card-left">
             <div class="title-row">
+              <button
+                type="button"
+                class="quick-check-btn"
+                :class="{ 'is-checked': task.status === 'completed' }"
+                :aria-label="
+                  task.status === 'completed'
+                    ? 'Kembalikan tugas ke To do'
+                    : 'Tandai tugas selesai'
+                "
+                :title="
+                  task.status === 'completed'
+                    ? 'Kembalikan ke To do'
+                    : 'Tandai selesai'
+                "
+                @click.stop="handleQuickToggleComplete(task)"
+              >
+                <AppIcon
+                  v-if="task.status === 'completed'"
+                  name="check"
+                  :size="12"
+                />
+              </button>
+
               <h3 class="card-title">{{ task.title }}</h3>
               <span v-if="task.is_overdue" class="overdue-pill">Overdue</span>
             </div>
@@ -704,6 +763,83 @@ onBeforeUnmount(() => {
 .your-task-card:hover {
   border-color: #cbdce0;
   box-shadow: 0 6px 18px rgba(30, 134, 146, 0.08);
+}
+
+.your-task-card--completed {
+  background-color: #f8fcf9;
+  border-color: rgba(22, 163, 74, 0.24);
+}
+
+.your-task-card--completed .card-title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(22, 163, 74, 0.55);
+  text-decoration-thickness: 1.5px;
+}
+
+.your-task-card--celebrating {
+  animation: team-card-complete-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes team-card-complete-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.018);
+    box-shadow:
+      0 10px 28px rgba(22, 163, 74, 0.22),
+      0 0 0 3px rgba(22, 163, 74, 0.22);
+    border-color: #16a34a;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.quick-check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.8px solid #b6c8cf;
+  background-color: var(--color-white);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.quick-check-btn:hover {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+  transform: scale(1.08);
+}
+
+.quick-check-btn.is-checked {
+  border-color: #16a34a;
+  background-color: #16a34a;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+  animation: check-badge-bounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes check-badge-bounce {
+  0% {
+    transform: scale(0.65);
+  }
+  65% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .your-card-left {

@@ -13,6 +13,7 @@ import TeamTaskFormModal from '@/components/team/TeamTaskFormModal.vue';
 import TeamTaskDetailModal from '@/components/team/TeamTaskDetailModal.vue';
 import TeamMemberProfileModal from '@/components/team/TeamMemberProfileModal.vue';
 import { authState } from '@/services/authService';
+import { celebrateTaskCompletion } from '@/services/celebrationStore';
 import {
   createTeamTask,
   deleteTeam,
@@ -407,13 +408,38 @@ async function handleSubmitTeamTask(payload) {
 
 async function handleChangeTaskStatus({ taskId, status }) {
   if (!team.value) return;
+  const targetTeamId = team.value.id;
+  const existingTask = tasks.value.find((t) => t.id === taskId);
+  const previousStatus = existingTask?.status || 'todo';
+
   errorMessage.value = '';
   try {
-    await updateTeamTaskStatus(team.value.id, taskId, status);
+    await updateTeamTaskStatus(targetTeamId, taskId, status);
     await Promise.all([
       loadWorkspace({ silent: true }),
       fetchMyTeams().catch(() => {}),
     ]);
+
+    if (status === 'completed' && previousStatus !== 'completed') {
+      const myTasks = tasks.value.filter(
+        (t) => t.assigned_to === currentUserId.value
+      );
+      const isGrand =
+        myTasks.length > 0 &&
+        myTasks.every((t) => t.status === 'completed');
+
+      celebrateTaskCompletion({
+        title: existingTask?.title || '',
+        isGrand,
+        onUndo: async () => {
+          await updateTeamTaskStatus(targetTeamId, taskId, previousStatus);
+          await Promise.all([
+            loadWorkspace({ silent: true }),
+            fetchMyTeams().catch(() => {}),
+          ]);
+        },
+      });
+    }
   } catch (error) {
     errorMessage.value =
       error.response?.data?.message || 'Gagal memperbarui status tugas.';
