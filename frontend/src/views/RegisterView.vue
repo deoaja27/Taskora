@@ -19,11 +19,6 @@ const loading = ref(false);
 const errorMessage = ref('');
 const infoMessage = ref('');
 
-function handleGoogleClick() {
-  errorMessage.value = '';
-  infoMessage.value = 'Login Google belum tersedia di versi MVP';
-}
-
 function handlePolicyPlaceholder(label) {
   errorMessage.value = '';
   infoMessage.value = `Halaman ${label} akan tersedia pada versi lengkap.`;
@@ -94,21 +89,6 @@ async function handleSubmit() {
 
     <div v-if="errorMessage" class="auth-alert auth-alert--error" role="alert">
       {{ errorMessage }}
-    </div>
-
-    <button
-      type="button"
-      class="google-btn"
-      @click="handleGoogleClick"
-    >
-      <AuthIcon name="google" :size="18" />
-      <span>Continue with Google</span>
-    </button>
-
-    <div class="auth-divider" aria-hidden="true">
-      <span class="auth-divider-line"></span>
-      <span class="auth-divider-text">OR WITH EMAIL</span>
-      <span class="auth-divider-line"></span>
     </div>
 
     <form class="auth-form" @submit.prevent="handleSubmit" novalidate>
@@ -249,47 +229,3 @@ async function handleSubmit() {
     </p>
   </AuthLayout>
 </template>
-
-<style scoped>
-.google-btn {
-  width: 100%;
-  height: 44px;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--color-text);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.google-btn:hover {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
-}
-
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.auth-divider-line {
-  flex: 1;
-  height: 1px;
-  background-color: #e5e7eb;
-}
-
-.auth-divider-text {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--color-text-subtle);
-}
-</style>

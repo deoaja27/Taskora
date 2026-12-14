@@ -12,6 +12,7 @@ import AppIcon from '@/components/common/AppIcon.vue';
     </div>
 
     <section class="auth-card">
+      <div class="auth-card-brand">Taskora</div>
       <slot />
     </section>
   </main>
@@ -69,6 +70,15 @@ import AppIcon from '@/components/common/AppIcon.vue';
   border-radius: 24px;
   padding: 44px 40px;
   box-shadow: 0 20px 50px rgba(30, 134, 146, 0.14);
+}
+
+.auth-card-brand {
+  text-align: left;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 30px;
 }
 
 @media (max-width: 560px) {

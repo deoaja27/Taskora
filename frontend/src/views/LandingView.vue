@@ -1423,13 +1423,15 @@ function goRegister() {
 }
 
 .btn-hero {
-  padding: 12px 24px;
-  font-size: 14px;
+  padding: 16px 34px;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 9px;
 }
 
 .btn-hero-secondary {
-  padding: 12px 20px;
-  font-size: 14px;
+  padding: 16px 28px;
+  font-size: 16px;
 }
 
 .hero-footnote {
@@ -2998,9 +3000,9 @@ function goRegister() {
   background-color: var(--color-white);
   color: var(--color-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
-  padding: 12px 28px;
+  padding: 16px 40px;
   border-radius: 999px;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.16s ease;
@@ -3182,8 +3184,9 @@ function goRegister() {
   .device-phone {
     position: static;
     width: 100%;
-    max-width: 280px;
-    margin: 0 auto;
+    max-width: 196px;
+    min-height: 368px;
+    margin: 6px auto 0;
   }
 
   .section-title {
