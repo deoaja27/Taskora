@@ -921,15 +921,22 @@ onBeforeUnmount(() => {
 }
 
 .status-select-box {
-  height: 26px;
-  padding: 0 6px;
-  border: 1px solid #e2ecef;
-  border-radius: 7px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #cbd9de;
+  border-radius: 8px;
   background-color: var(--color-white);
+  font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-select-box:hover,
+.status-select-box:focus {
+  box-shadow: 0 0 0 3px rgba(30, 134, 146, 0.1);
 }
 
 .status-select-box option[value='todo'] {
@@ -937,7 +944,7 @@ onBeforeUnmount(() => {
 }
 
 .status-select-box option[value='in_progress'] {
-  color: #1f2937;
+  color: var(--color-primary);
 }
 
 .status-select-box option[value='completed'] {
@@ -981,14 +988,19 @@ onBeforeUnmount(() => {
 
 .status-text-completed {
   color: #16a34a;
+  border-color: #16a34a;
+  background-color: #f0fdf4;
 }
 
 .status-text-in_progress {
-  color: var(--color-text);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: #f2f9fa;
 }
 
 .status-text-todo {
-  color: #64748b;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 
 /* Team Tasks Compact List */

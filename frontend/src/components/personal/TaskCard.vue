@@ -368,13 +368,22 @@ function handleStatusChange(event) {
 }
 
 .status-select {
-  border: none;
-  background: transparent;
-  padding: 0 4px 0 0;
-  font-size: 12.5px;
+  height: 28px;
+  border: 1px solid #cbd9de;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-select:hover,
+.status-select:focus {
+  box-shadow: 0 0 0 3px rgba(30, 134, 146, 0.1);
 }
 
 .status-select option[value='todo'] {
@@ -382,7 +391,7 @@ function handleStatusChange(event) {
 }
 
 .status-select option[value='in_progress'] {
-  color: #1f2937;
+  color: var(--color-primary);
 }
 
 .status-select option[value='completed'] {
@@ -391,14 +400,19 @@ function handleStatusChange(event) {
 
 .status-completed {
   color: #16a34a;
+  border-color: #16a34a;
+  background-color: #f0fdf4;
 }
 
 .status-in_progress {
-  color: var(--color-text);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: #f2f9fa;
 }
 
 .status-todo {
-  color: #64748b;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 
 .menu-anchor {

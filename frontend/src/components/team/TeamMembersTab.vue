@@ -50,7 +50,7 @@ function getMemberCompletionPct(userId) {
           <UserAvatar
             :name="member.name"
             :avatar-url="member.avatar_url"
-            :size="56"
+            :size="44"
             :bg-color="avatarPalette[idx % avatarPalette.length]"
           />
 
@@ -103,19 +103,19 @@ function getMemberCompletionPct(userId) {
 
 .members-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 190px));
   gap: 14px;
 }
 
 .member-card {
   width: 100%;
-  background-color: #eaf1f3;
+  background-color: var(--color-white);
   border: 1px solid var(--color-primary);
-  border-radius: 16px;
-  padding: 16px 16px 14px;
+  border-radius: 14px;
+  padding: 13px 13px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
   text-align: left;
   cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease,
@@ -123,7 +123,7 @@ function getMemberCompletionPct(userId) {
 }
 
 .member-card:hover {
-  background-color: #e1ecef;
+  background-color: #f6fbfc;
   box-shadow: 0 8px 20px rgba(30, 134, 146, 0.12);
   transform: translateY(-1px);
 }
@@ -131,7 +131,7 @@ function getMemberCompletionPct(userId) {
 .member-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -160,7 +160,7 @@ function getMemberCompletionPct(userId) {
 .member-progress {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .member-pct-row {
@@ -189,21 +189,9 @@ function getMemberCompletionPct(userId) {
   transition: width 0.25s ease;
 }
 
-@media (max-width: 1120px) {
-  .members-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .members-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 520px) {
   .members-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

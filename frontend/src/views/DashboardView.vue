@@ -758,12 +758,15 @@ onMounted(() => {
 /* 3. Layout 2 Kolom Bawah */
 .dashboard-columns {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 16px;
   align-items: start;
 }
 
 .soft-panel {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   background-color: #eaf1f3;
   border-radius: 18px;
   padding: 18px 18px 20px;
@@ -775,6 +778,11 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.panel-header > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .panel-title {
@@ -1127,7 +1135,7 @@ onMounted(() => {
   }
 
   .dashboard-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1135,6 +1143,7 @@ onMounted(() => {
   .dashboard-surface {
     padding: 18px 14px 20px;
     border-radius: 18px;
+    overflow: hidden;
   }
 
   .welcome-title {
@@ -1151,22 +1160,47 @@ onMounted(() => {
   }
 
   .bento-stats {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
 
   .stat-tile {
-    padding: 12px 13px;
+    padding: 12px 12px;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .tile-label,
+  .tile-total .tile-label {
+    font-size: 11.5px;
+    line-height: 1.25;
+    align-self: center;
   }
 
   .tile-value,
   .tile-value--xl,
   .tile-value--pct {
-    font-size: 24px;
+    font-size: 21px;
+    flex-shrink: 0;
   }
 
   .soft-panel {
-    padding: 14px 13px 16px;
+    padding: 14px 12px 15px;
+  }
+
+  .panel-header {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .panel-empty {
+    padding: 20px 12px;
+  }
+
+  .empty-cta-btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .upcoming-card {
