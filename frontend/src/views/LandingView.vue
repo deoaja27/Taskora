@@ -182,6 +182,11 @@ function goRegister() {
   mobileNavOpen.value = false;
   router.push('/register');
 }
+
+function goAboutUs() {
+  mobileNavOpen.value = false;
+  router.push('/about-us');
+}
 </script>
 
 <template>
@@ -209,6 +214,13 @@ function goRegister() {
           <a href="#solusi" class="nav-link" @click.prevent="scrollToSection('solusi')"
             >Solusi</a
           >
+          <a
+            href="/about-us"
+            class="nav-link"
+            @click.prevent="goAboutUs"
+          >
+            Tentang Kami
+          </a>
         </nav>
 
         <div class="nav-actions">
@@ -245,6 +257,13 @@ function goRegister() {
         <a href="#solusi" class="mobile-link" @click.prevent="scrollToSection('solusi')"
           >Solusi</a
         >
+        <a
+          href="/about-us"
+          class="mobile-link"
+          @click.prevent="goAboutUs"
+        >
+          Tentang Kami
+        </a>
         <div class="mobile-drawer-cta">
           <button type="button" class="btn-outline-pill" @click="goLogin">
             Masuk

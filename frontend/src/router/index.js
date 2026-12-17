@@ -10,6 +10,7 @@ import MyTeamsView from '@/views/MyTeamsView.vue';
 import TeamDetailView from '@/views/TeamDetailView.vue';
 import ProfileView from '@/views/ProfileView.vue';
 import SettingsView from '@/views/SettingsView.vue';
+import ProfilKelompokView from '@/views/ProfilKelompokView.vue'
 
 const routes = [
   {
@@ -72,6 +73,11 @@ const routes = [
     component: SettingsView,
     meta: { requiresAuth: true },
   },
+  {
+  path: '/about-us',
+  name: 'ProfilKelompok',
+  component: ProfilKelompokView
+}
 ];
 
 const router = createRouter({
