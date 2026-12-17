@@ -210,7 +210,7 @@ Untuk membuat struktur database secara lokal, jalankan file tersebut pada databa
 | Deo Triandika | 23367013 | `deoaja27` | Analisis kebutuhan, Perancangan alur sistem dan pengembangan fitur backend. pengembangan sistem, backend, API, dan integrasi database. |
 | Faniya Syafira | 23367021 | `Faniya23` | Perancangan UI/UX dan pengembangan frontend. |
 | Jefri Muhamad Ridho | 23367029 | `Jefri1140` |  Perancangan alur sistem, dan pengembangan fitur website.|
-| Agma Zaki Rabbany | 24367123 | Pengujian fitur, pemeriksaan sistem, dan dokumentasi. |
+| Agma Zaki Rabbany | 24367123 | `Agma12` | Pengujian fitur, pemeriksaan sistem, dan dokumentasi. |
 
 ## 10. Transparansi Penggunaan AI dan Lisensi Aset
 
